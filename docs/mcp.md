@@ -6,16 +6,18 @@ Discovery (`initialize`, `tools/list`) is open. **Tool calls need a Vaneform API
 
 ## Tools
 
-From the hosted server's `tools/list` (checked 2026-10-18):
+`lookup_domain`, `compare_bulk` and `compare_tld` share the same traffic and registry checks. Free and Pro read cached data first. When requested, missing monthly visits and missing or expired registration records are checked independently. For `partial` results, check `scale.visits` directly. Leave absent traffic blank.
+
+A standard lookup with usable data costs 1 Research Credit. An overall `missing` or `error` result costs 0. Repeats for the same account, host and charge kind within 24 hours cost 0. A usable Pro `include=search` footprint costs 200 credits total. See `tools/list` for tool arguments.
 
 | Tool | What it does | Cost |
 |---|---|---|
-| `lookup_domain` | Domain snapshot: visits, registry, site profile, link-rank popularity | 1 credit |
-| `compare_bulk` | Side-by-side visits and registry for several domains | 1 credit per domain |
-| `compare_tld` | One name across suffixes (default `com,ai,io`) | 1 credit per domain |
+| `lookup_domain` | Domain snapshot: visits, registry, site profile, link-rank popularity | 1 credit per new usable domain |
+| `compare_bulk` | Side-by-side visits and registry for several domains | 1 credit per new domain with data |
+| `compare_tld` | One name across suffixes (default `com,ai,io`) | 1 credit per new domain with data |
 | `get_account` | Plan and remaining credits | free |
-| `lookup_keyword` | US keyword brief: volume, difficulty, CPC, Google occupancy (Pro) | 60 credits |
-| `research_site` | Early-access site research: Google and Meta ads, AdSense related sites, outbound links, website opportunities, DR changes | 0 credits |
+| `lookup_keyword` | US keyword brief: volume, difficulty, CPC, Google occupancy (Pro) | 60 credits per successful cache miss |
+| `research_site` | Early-access site overview, Google and Meta ads, AdSense related sites, outbound links, website opportunities, DR changes | 0 credits |
 | `save_research`, `get_research_workspace`, `monitor_research`, `manage_research` | Save queries with folders and private notes, and watch ads or publisher connections daily or weekly | 0 credits |
 
 Repeating a domain lookup within 24 hours is free.
